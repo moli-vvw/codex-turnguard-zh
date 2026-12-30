@@ -1,0 +1,28 @@
+{
+  "name": "turn-guard",
+  "version": "0.4.1",
+  "description": "Statusline MCP provider that coexists with native /statusline items and appends model reply count N/100, TPS, cache hit rate, TTFT and mean turn latency, with threshold reminders. Auto-compaction itself is driven by Codex model_reply_compact_* settings.",
+  "author": {
+    "name": "moli-vvw"
+  },
+  "license": "MIT",
+  "keywords": [
+    "codex",
+    "statusline",
+    "compact",
+    "context",
+    "turn-guard"
+  ],
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Turn Guard",
+    "shortDescription": "原生状态栏共存 + 任务轮数 N/100 / TPS / 缓存 / 首字 / 均轮指标与阈值提醒",
+    "longDescription": "Reads the active thread rollout incrementally from local disk, counts model reply blocks (v1 context blocks) since the last compaction, renders native /statusline items 1:1 with rainbow_color theme colors plus TPS, cache hit rate, TTFT, mean turn latency, task reply count N/100 and remaining turns to compaction, and emits optional local reminders. Model-reply-count auto compaction is executed by Codex core via model_reply_compact_precompute_threshold and model_reply_compact_threshold.",
+    "developerName": "moli-vvw",
+    "category": "Productivity",
+    "capabilities": [
+      "statusline"
+    ],
+    "defaultPrompt": "Show model reply count, cache hit rate, TTFT and context status in the status line."
+  }
+}

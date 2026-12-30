@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "turn-guard": {
+      "command": "python",
+      "args": ["-u", "-X", "utf8", "./mcp/statusline_server.py"],
+      "cwd": ".",
+      "env": {
+        "TURN_GUARD_LIMIT": "100",
+        "TURN_GUARD_WARN_AT": "85",
+        "TURN_GUARD_CRITICAL_AT": "95",
+        "TURN_GUARD_NOTIFY": "1"
+      }
+    }
+  }
+}

@@ -1,0 +1,34 @@
+Codex Turn Guard + 简体中文套装 (codex-turnguard-zh)
+======================================================
+
+本仓库与发行包是面向 Windows x64 的整合分发包，包含来自多个上游/子项目的组件。
+各组件的版权与许可证相互独立，按对应目录与组件归属适用：
+
+1. Codex 二进制程序包（全量包中的 package/，以及 Release 中的原始二进制 ZIP 与 ccu-fork-manifest.json）
+   - 上游项目：OpenAI Codex (https://github.com/openai/codex)，Apache License 2.0。
+     许可证全文见 LICENSES/Apache-2.0.txt。
+   - 定制构建源码：moli-vvw/codex 分支 turnguard-0.180，
+     提交 a733f2bddb4fe98a1b58095a46e652022ba4e5ee（Release ccu-rust-v0.180.0-r1）。
+   - 定制内容包括：CCU i18n 显示层中文翻译与防串译保护、UI 渲染作用域隔离、
+     TTFT（首字延迟）测量 sidecar；并启用 CCU/定制分支提供的模型回复数预压缩/安全点压缩字段（按 80/90 配置）。
+   - 同时包含 Codex 自身的第三方 Rust 依赖，相关声明见程序包内 codex-resources / 随附资源说明。
+
+2. zh-CN 语言包（resources/languages/zh-CN/manifest.json 与 messages.ftl）
+   - 来源：CCU（codex-cli-ultra）随附的简体中文语言包，manifest 中 id 为 codex-cli-ultra.zh-CN。
+   - 许可证：GPL-3.0-only（以语言包 manifest.json 中的 "license": "GPL-3.0-only" 字段为准）。
+   - 本分发保持 manifest.json 与 messages.ftl 原始字节不变（SHA-256 校验一致），未对其做二次修改。
+   - GPL-3.0 许可证文本：https://www.gnu.org/licenses/gpl-3.0.txt
+   - CCU 相关能力/资源归其原作者所有；本项目不声称拥有 CCU 语言包版权。
+
+3. rainbow_color 主题（resources/themes/rainbow_color/theme.json）
+   - 来源：CCU（codex-cli-ultra）随附主题配置（id: rainbow_color, displayName: Claude Code Style）。
+   - 保持原始 JSON 不变，归 CCU 原作者所有；仅作为主题配置数据随安装器部署到用户自己的 CODEX_HOME。
+
+4. Turn Guard 状态栏插件与安装/卸载脚本、文档
+   - 目录：turn-guard/、install.ps1、install.cmd、uninstall.ps1、uninstall.cmd。
+   - 许可证：MIT License（见 LICENSES/MIT.txt 及 turn-guard/LICENSE）。
+
+5. 隐私与数据说明
+   - 本仓库不包含也不应上传任何用户的 auth.json、真实 API Key、个人 config.toml、会话 rollout 文件或私有 Hooks 配置。
+   - 安装器默认把定制运行时放到独立目录、把 CODEX_HOME 指向 %USERPROFILE%\.codex-turnguard，
+     不会替换 npm 全局安装的官方 codex 命令，也不会修改 %USERPROFILE%\.codex（除非显式传入 -UseSharedCodexHome）。

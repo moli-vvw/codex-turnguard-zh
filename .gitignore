@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+.tmp/
+tests/.tmp/
+package/
+package.new-*/
+*.zip
+*.zip.sha256
+Thumbs.db
+.DS_Store

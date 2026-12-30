@@ -1,0 +1,64 @@
+# Codex Turn Guard + 简体中文 UI 示例配置（config.toml）
+# 说明：
+# 1) 汉化界面由定制 codex.exe 二进制 + CODEX_HOME 下的 ccu/languages/zh-CN 语言包共同提供。
+# 2) 默认只改下面这些“托管项”，模型登录与供应商配置可按你原来的方式保留。
+# 3) 通过 install.ps1 安装时会自动把托管项合并进现有 config.toml（不会覆盖 model_providers 等段落），
+#    本文件仅供手动安装或参考，不建议整文件盲覆盖已有配置。
+
+# ---- 模型与供应商（按需取消注释修改；默认走 OpenAI 官方登录 auth.json / ChatGPT）----
+# model = "gpt-5.2-codex"
+# model_provider = "openai"
+# model_reasoning_effort = "high"
+# model_context_window = 272000
+# model_auto_compact_token_limit = 240000
+
+# ---- 按模型回复次数自动压缩（在上游 100 次模型回复上限之前触发）----
+# 达到 80 次模型回复后后台预生成压缩摘要（需开启 features.async_compaction，且 provider 支持 remote_compaction = "v2"）；
+# 达到 90 次后在内部安全点（或回合结束兜底）自动压缩，不会强行中断正在执行的工具。
+model_reply_compact_precompute_threshold = 80
+model_reply_compact_threshold = 90
+
+[features]
+# 启用状态栏扩展（status_line_provider 所依赖）
+tui_extensions_statusline = true
+# 启用后台异步压缩/预压缩
+async_compaction = true
+# 注意：不要同时开启 features.token_budget（token_budget 会把自动压缩替换为按 Token 预算直接换窗口，不做摘要压缩）。
+
+[tui]
+# 如果已有自己的 status_line 列表，install.ps1 会原样保留；也可用 /statusline 在界面里勾选原生项
+status_line = ["model-with-reasoning", "context-tokens", "context-progress", "session-timing", "total-input-tokens", "total-output-tokens", "thread-id", "run-state"]
+status_line_use_colors = true
+# 启用 Turn Guard 状态栏 provider 后，原生项仍由 provider 按主题 1:1 渲染并追加指标；不装 Turn Guard 时删掉这一行
+status_line_provider = { server = "turn-guard", tool = "statusline" }
+
+# ---- Turn Guard MCP（纯本地 stdio 服务，Python 3.11+ 标准库，无第三方依赖）----
+# 把 command 改成你的 Python 3.11+ 解释器绝对路径（正斜杠），args 改成 statusline_server.py 绝对路径。
+[mcp_servers.turn-guard]
+command = "C:/Python312/python.exe"
+args = ["-u", "-X", "utf8", "C:/Users/yourname/.codex-turnguard/turn-guard/plugins/turn-guard/mcp/statusline_server.py"]
+cwd = "C:/Users/yourname/.codex-turnguard/turn-guard/plugins"
+startup_timeout_sec = 30
+
+[mcp_servers.turn-guard.env]
+# 必须指向同一个 CODEX_HOME，否则 Turn Guard 会读错会话与配置
+CODEX_HOME = "C:/Users/yourname/.codex-turnguard"
+TURN_GUARD_LIMIT = "100"
+TURN_GUARD_WARN_AT = "85"
+TURN_GUARD_CRITICAL_AT = "95"
+TURN_GUARD_NOTIFY = "1"
+# 可选扩展指标（默认关闭，改成 "1" 开启）：
+# TURN_GUARD_COMPACT_BUDGET_EST = "0"
+# TURN_GUARD_AVG_TTFT = "0"
+# TURN_GUARD_COMPACT_COUNT = "0"
+# TURN_GUARD_ERR_COUNT = "0"
+
+# ---- 自定义 Responses 兼容供应商示例（按需取消注释）----
+# [model_providers.my_provider]
+# name = "My Provider"
+# base_url = "https://your-api-host.example.com/v1"
+# env_key = "MY_PROVIDER_API_KEY"
+# wire_api = "responses"
+# 若该供应商确实实现了 Codex 远程压缩 V2 协议（compaction_trigger），可显式声明：
+# [model_providers.my_provider.capabilities]
+# remote_compaction = "v2"

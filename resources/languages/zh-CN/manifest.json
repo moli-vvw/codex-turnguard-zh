@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "type": "language",
+  "id": "codex-cli-ultra.zh-CN",
+  "locale": "zh-CN",
+  "displayName": "Simplified Chinese",
+  "nativeName": "简体中文",
+  "license": "GPL-3.0-only",
+  "i18nApi": {
+    "min": 1,
+    "max": 1
+  },
+  "catalogVersion": 1,
+  "fallbackLocales": [],
+  "resources": [
+    {
+      "path": "messages.ftl",
+      "sha256": "sha256:93d2e1e935fcdb47bf733c0be0691e0232a1a9cce8247790559f7e4d9b545146"
+    }
+  ]
+}
